@@ -80,7 +80,7 @@
             scrollbar-width: none;
         }
         html {
-            font-size: 16px; /* 첫 버전과 동일한 크고 시원한 기본 가독성 복원 */
+            font-size: 16px;
         }
         body {
             -webkit-tap-highlight-color: transparent;
@@ -201,7 +201,7 @@
                 </div>
             </div>
 
-            <!-- KPI 요약 카드 그리드 (시원한 여백 및 큰 숫자) -->
+            <!-- KPI 요약 카드 그리드 -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <!-- 총 수입 -->
                 <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
@@ -245,13 +245,13 @@
             </div>
         </section>
 
-        <!-- 2단 분할 레이아웃 (갤럭시 Z 폴드 펼침 / 태블릿 / 데스크톱) -->
+        <!-- 2단 분할 레이아웃 -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
             
             <!-- [좌측 패널] 빠른 내역 입력 폼 -->
             <div id="panel-input" class="md:col-span-5 lg:col-span-4 md:sticky md:top-20 space-y-4">
                 <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-                    <!-- 입력 폼 헤더: 사업 vs 개인 구분 스위처 -->
+                    <!-- 입력 폼 헤더 -->
                     <div id="form-header-banner" class="p-4 bg-biz-900 text-white transition-colors duration-200">
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="text-xs font-bold uppercase tracking-wider opacity-85 flex items-center gap-1.5">
@@ -288,7 +288,7 @@
                             </button>
                         </div>
 
-                        <!-- 날짜 & 결제수단 (편집 바로가기 포함) -->
+                        <!-- 날짜 & 결제수단 -->
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1">날짜</label>
@@ -303,7 +303,6 @@
                                     </button>
                                 </div>
                                 <select id="input-method" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50">
-                                    <!-- 동적 렌더링 -->
                                 </select>
                             </div>
                         </div>
@@ -321,7 +320,7 @@
                             </select>
                         </div>
 
-                        <!-- 소분류 선택 (빠른 칩 버튼) -->
+                        <!-- 소분류 선택 -->
                         <div>
                             <div class="flex items-center justify-between mb-1.5">
                                 <label class="text-xs font-bold text-slate-600">소분류</label>
@@ -340,7 +339,6 @@
                                     class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-200 text-lg font-extrabold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50">
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">원</span>
                             </div>
-                            <!-- 빠른 금액 추가 버튼 -->
                             <div class="grid grid-cols-4 gap-1.5 mt-1.5">
                                 <button type="button" onclick="addQuickAmount(10000)" class="py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg">+1만</button>
                                 <button type="button" onclick="addQuickAmount(50000)" class="py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg">+5만</button>
@@ -369,7 +367,7 @@
             <!-- [우측 패널] 통계 리포트 & 거래 내역 리스트 -->
             <div class="md:col-span-7 lg:col-span-8 space-y-5">
                 
-                <!-- 메인 디스플레이(md 이상) 서브 뷰 전환 탭 -->
+                <!-- 메인 디스플레이 서브 뷰 전환 탭 -->
                 <div class="hidden md:flex items-center justify-between bg-white p-2 rounded-2xl border border-slate-200/80 shadow-2xs">
                     <div class="flex items-center gap-1.5">
                         <button onclick="setDesktopRightTab('both')" id="desk-tab-both" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
@@ -434,7 +432,6 @@
                             </select>
                         </div>
                         <div id="minor-breakdown-list" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                            <!-- 동적 렌더링 -->
                         </div>
                     </div>
                 </div>
@@ -460,9 +457,16 @@
                         </div>
                     </div>
 
+                    <!-- 수정 안내 배너 -->
+                    <div class="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-blue-500"></i>
+                            항목을 터치하거나 클릭하면 날짜·분류·금액·메모를 바로 수정할 수 있습니다.
+                        </span>
+                    </div>
+
                     <!-- 거래 내역 목록 컨테이너 -->
                     <div id="transaction-list-container" class="divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
-                        <!-- 동적 렌더링 -->
                     </div>
                 </div>
 
@@ -473,7 +477,7 @@
                             <i data-lucide="settings" class="w-4 h-4 text-blue-600"></i> 분류 · 결제수단 및 데이터 관리
                         </h3>
                         <button onclick="openCategoryModal('categories')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between">
-                            <span>대분류 · 소분류 커스텀 편집</span>
+                            <span>대분류 · 소분류 추가 및 순서 편집</span>
                             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                         </button>
                         <button onclick="openCategoryModal('methods')" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between">
@@ -527,7 +531,122 @@
         </button>
     </nav>
 
-    <!-- 모달 1: 카테고리 및 결제수단 통합 관리 모달 -->
+    <!-- ========================================================= -->
+    <!-- 신규 모달: 기존 거래 내역 상세 수정 팝업 창 -->
+    <!-- ========================================================= -->
+    <div id="edit-tx-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- 모달 헤더 -->
+            <div id="edit-modal-header" class="p-4 bg-biz-900 text-white flex items-center justify-between transition-colors">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="edit-3" class="w-5 h-5"></i>
+                    <h3 class="font-bold text-base">거래 내역 수정</h3>
+                </div>
+                <button type="button" onclick="closeEditModal()" class="p-1.5 rounded-lg hover:bg-white/20 text-white/90">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="edit-tx-form" onsubmit="handleEditTxSubmit(event)" class="p-4 overflow-y-auto space-y-3.5 flex-1">
+                <input type="hidden" id="edit-tx-id">
+
+                <!-- 사업용 / 개인용 전환 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">장부 구분</label>
+                    <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" id="edit-scope-biz" onclick="setEditScope('biz')"
+                            class="py-2 rounded-lg text-sm font-bold transition-all bg-white text-biz-900 shadow-xs flex items-center justify-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i> 사업용
+                        </button>
+                        <button type="button" id="edit-scope-life" onclick="setEditScope('life')"
+                            class="py-2 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+                            <i data-lucide="home" class="w-4 h-4"></i> 개인용
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 지출 / 수입 전환 -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="edit-type-expense" onclick="setEditType('expense')"
+                        class="py-2 rounded-xl text-sm font-bold border-2 border-rose-500 bg-rose-50 text-rose-700 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="minus-circle" class="w-4 h-4"></i> 지출 (-)
+                    </button>
+                    <button type="button" id="edit-type-income" onclick="setEditType('income')"
+                        class="py-2 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> 수입 (+)
+                    </button>
+                </div>
+
+                <!-- 날짜 & 결제수단 -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">날짜</label>
+                        <input type="date" id="edit-date" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">결제수단</label>
+                        <select id="edit-method" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 대분류 선택 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">대분류</label>
+                    <select id="edit-major" onchange="updateEditMinorOptions()" required
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                    </select>
+                </div>
+
+                <!-- 소분류 선택 -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-600">소분류</label>
+                        <span class="text-[11px] text-slate-400">터치하여 변경</span>
+                    </div>
+                    <div id="edit-minor-chips-container" class="flex flex-wrap gap-1.5"></div>
+                    <input type="hidden" id="edit-minor" required>
+                </div>
+
+                <!-- 금액 수정 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">금액 (원)</label>
+                    <div class="relative">
+                        <input type="text" id="edit-amount" inputmode="numeric" placeholder="0" required
+                            oninput="formatAmountInput(this)"
+                            class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-200 text-lg font-extrabold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50">
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">원</span>
+                    </div>
+                </div>
+
+                <!-- 거래처 / 메모 수정 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">거래처 / 상세 메모</label>
+                    <input type="text" id="edit-memo" placeholder="거래처 또는 상세 메모 입력"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- 하단 버튼 영역: 삭제 / 취소 / 저장 -->
+                <div class="pt-2 flex items-center gap-2">
+                    <button type="button" onclick="deleteFromEditModal()"
+                        class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1 shrink-0">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> 삭제
+                    </button>
+                    <button type="button" onclick="closeEditModal()"
+                        class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">
+                        취소
+                    </button>
+                    <button type="submit" id="edit-save-btn"
+                        class="flex-[1.5] py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="check" class="w-4 h-4"></i> 수정 저장
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 모달 1: 카테고리 및 결제수단 통합 관리 모달 (순서 편집 기능 강화) -->
     <div id="category-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
             <!-- 모달 상단 헤더 -->
@@ -540,7 +659,7 @@
                 </button>
             </div>
 
-            <!-- 상단 2개 탭 스위처: 카테고리 관리 / 결제수단 관리 -->
+            <!-- 상단 2개 탭 스위처 -->
             <div class="px-4 pt-3 bg-white border-b border-slate-100">
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-3">
                     <button type="button" id="modal-tab-categories" onclick="switchManageModalTab('categories')"
@@ -554,7 +673,7 @@
                 </div>
             </div>
 
-            <!-- 탭 1 콘텐츠: 카테고리 관리 -->
+            <!-- 탭 1 콘텐츠: 카테고리 관리 (대분류 & 소분류 순서 편집, 이름 수정, 추가/삭제) -->
             <div id="modal-body-categories" class="p-4 overflow-y-auto space-y-4 flex-1">
                 <div class="grid grid-cols-2 gap-2">
                     <select id="cat-modal-scope" onchange="renderCategoryManager()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold bg-white">
@@ -567,8 +686,13 @@
                     </select>
                 </div>
 
+                <p class="text-[11px] text-slate-500 leading-relaxed bg-blue-50/70 px-3 py-2 rounded-xl border border-blue-100">
+                    <strong>순서 및 이름 편집:</strong> 대분류는 <strong>▲/▼</strong> 버튼으로, 소분류는 <strong>◀/▶</strong> 버튼으로 노출 순서를 자유롭게 바꿀 수 있으며, 이름을 수정하면 기존 거래 내역에도 자동 반영됩니다.
+                </p>
+
                 <div class="flex gap-2">
                     <input type="text" id="new-major-name" placeholder="새 대분류 이름 입력"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault(); addMajorCategory();}"
                         class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <button onclick="addMajorCategory()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 shrink-0">
                         + 대분류 추가
@@ -584,7 +708,6 @@
                     자주 사용하는 카드, 계좌, 정산 채널을 추가하거나 이름을 수정하고 위/아래 화살표로 노출 순서를 조정할 수 있습니다.
                 </p>
 
-                <!-- 새 결제수단 추가 입력창 -->
                 <div class="flex gap-2">
                     <input type="text" id="new-method-name" placeholder="새 결제수단 입력 (예: 법인카드, 네이버페이)"
                         onkeydown="if(event.key==='Enter'){event.preventDefault(); addPaymentMethod();}"
@@ -594,9 +717,7 @@
                     </button>
                 </div>
 
-                <!-- 결제수단 목록 (순서 변경, 이름 수정, 삭제) -->
                 <div id="payment-methods-manager-list" class="space-y-2">
-                    <!-- 동적 렌더링 -->
                 </div>
             </div>
 
@@ -622,24 +743,20 @@
                     <strong>업데이트 대비 백업 안내:</strong> 모든 거래 내역과 사용자 지정 카테고리, 결제수단을 <code class="bg-white px-1.5 py-0.5 rounded text-blue-700 font-bold">.json</code> 파일로 백업해 두시면, 앱 업데이트 후에도 <strong>복원하기</strong>로 데이터를 100% 되살릴 수 있습니다.
                 </div>
 
-                <!-- 전체 백업 (JSON) -->
                 <button onclick="exportBackupJSON()" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs">
                     <i data-lucide="download" class="w-4 h-4"></i> 전체 데이터 백업 파일 저장 (.json)
                 </button>
 
-                <!-- 전체 복원 (JSON) -->
                 <button onclick="triggerRestoreJSON()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs">
                     <i data-lucide="upload" class="w-4 h-4"></i> 백업 파일에서 데이터 복원 (.json)
                 </button>
 
                 <hr class="border-slate-100 my-1">
 
-                <!-- 엑셀 CSV 내보내기 -->
                 <button onclick="exportCSV(); closeDataModal();" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-bold flex items-center justify-center gap-2">
                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 현재 조회 내역 엑셀(CSV) 다운로드
                 </button>
 
-                <!-- 샘플 복원 & 초기화 -->
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <button onclick="resetToSampleData()" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i> 샘플 데이터 채우기
@@ -665,7 +782,6 @@
             </div>
             <div class="p-4 space-y-3.5">
                 <div id="restore-preview-info" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
-                    <!-- 백업 파일 요약 정보 표시 -->
                 </div>
                 <div class="space-y-2.5">
                     <button onclick="executeRestore('overwrite')" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold text-left flex flex-col">
@@ -678,6 +794,37 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- 모달 4: 소분류 이름 수정 전용 모달 (prompt() 대체) -->
+    <div id="rename-minor-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                    <i data-lucide="tag" class="w-4 h-4 text-blue-600"></i> 소분류 이름 수정
+                </h3>
+                <button type="button" onclick="closeRenameMinorModal()" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitRenameMinorModal(event)" class="p-4 space-y-3.5">
+                <input type="hidden" id="rename-minor-mIdx">
+                <input type="hidden" id="rename-minor-sIdx">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">새 소분류 이름</label>
+                    <input type="text" id="rename-minor-input" required
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="closeRenameMinorModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">
+                        취소
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">
+                        변경 저장
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -731,7 +878,6 @@
                 if (pngLink) pngLink.href = icon192;
                 if (appleLink) appleLink.href = icon192;
 
-                // 웹 앱 매니페스트(standalone 전체 화면 모드 및 고해상도 아이콘) 동적 주입
                 const manifest = {
                     name: 'Biz & Life 스마트 가계부',
                     short_name: '스마트 가계부',
@@ -817,6 +963,11 @@
         let desktopRightTab = 'both'; // 'both' | 'list' | 'stats'
         let pendingBackupData = null;
 
+        // 수정 모달 전용 상태 변수
+        let editScope = 'biz';
+        let editType = 'expense';
+        let editSelectedMinor = '';
+
         // Chart.js 인스턴스
         let trendChartInstance = null;
         let doughnutChartInstance = null;
@@ -840,7 +991,6 @@
                 saveTransactions();
             }
 
-            // 날짜 및 연도 셀렉터 초기값
             const today = new Date();
             const yyyy = today.getFullYear();
             const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -850,7 +1000,6 @@
             document.getElementById('filter-month').value = `${yyyy}-${mm}`;
             populateYearSelector(yyyy);
 
-            // 결제수단 드롭다운 렌더링 및 UI 초기 세팅
             renderPaymentMethodOptions();
             setFormScope('biz');
             setFormType('expense');
@@ -890,13 +1039,13 @@
                 { id: 'tx_5', date: `${y}-${m}-09`, scope: 'biz', type: 'expense', major: '광고/마케팅비', minor: '네이버 검색광고', amount: 450000, method: '사업자카드', memo: '비즈머니 충전' },
                 { id: 'tx_6', date: `${y}-${m}-10`, scope: 'biz', type: 'income', major: 'B2B/도매 매출', minor: '기업 납품', amount: 1800000, method: '계좌이체', memo: '기업 특판 납품 건' },
                 { id: 'tx_7', date: `${y}-${m}-11`, scope: 'life', type: 'income', major: '급여/사업소득 인출', minor: '사업소득 인출', amount: 3500000, method: '계좌이체', memo: '당월 생활비 인출' },
-                { id: 'tx_8', date: `${y}-${m}-12`, scope: 'life', type: 'expense', major: '생활/마트', minor: '장보기/식재료', amount: 168000, method: '개인카드', memo: '주말 가족 장보기' },
-                { id: 'tx_9', date: `${y}-${m}-13`, scope: 'life', type: 'expense', major: '자녀/교육', minor: '학원/교육비', amount: 420000, method: '개인카드', memo: '아이 학원비 결제' },
-                { id: 'tx_10', date: `${y}-${m}-14`, scope: 'life', type: 'expense', major: '식비/카페', minor: '외식/배달', amount: 64000, method: '개인카드', memo: '주말 저녁 외식' },
+                { id: 'tx_8', date: `${y}-${m}-12`, scope: 'life', type: 'expense', major: '생활/마트', minor: '장보기/식재료', amount: 168000, method: '개인신용카드', memo: '주말 가족 장보기' },
+                { id: 'tx_9', date: `${y}-${m}-13`, scope: 'life', type: 'expense', major: '자녀/교육', minor: '학원/교육비', amount: 420000, method: '개인신용카드', memo: '아이 학원비 결제' },
+                { id: 'tx_10', date: `${y}-${m}-14`, scope: 'life', type: 'expense', major: '식비/카페', minor: '외식/배달', amount: 64000, method: '개인신용카드', memo: '주말 저녁 외식' },
                 { id: 'tx_11', date: `${y}-${m}-15`, scope: 'biz', type: 'expense', major: '세무/운영비', minor: '세무기장료', amount: 165000, method: '계좌이체', memo: '월 정기 세무기장료' },
                 { id: 'tx_12', date: `${py}-${pm}-15`, scope: 'biz', type: 'income', major: '오픈마켓 정산', minor: '스마트스토어', amount: 5200000, method: '오픈마켓정산', memo: '전월 스마트스토어 정산' },
                 { id: 'tx_13', date: `${py}-${pm}-18`, scope: 'biz', type: 'expense', major: '상품매입', minor: '도매처 매입', amount: 2100000, method: '사업자카드', memo: '전월 상품 사입' },
-                { id: 'tx_14', date: `${py}-${pm}-20`, scope: 'life', type: 'expense', major: '취미/여가', minor: '캠핑/레저', amount: 230000, method: '개인카드', memo: '가족 캠핑장 예약' }
+                { id: 'tx_14', date: `${py}-${pm}-20`, scope: 'life', type: 'expense', major: '취미/여가', minor: '캠핑/레저', amount: 230000, method: '개인신용카드', memo: '가족 캠핑장 예약' }
             ];
         }
 
@@ -981,9 +1130,9 @@
 
         function getActivePeriodPrefix() {
             if (periodMode === 'month') {
-                return document.getElementById('filter-month').value; // 'YYYY-MM'
+                return document.getElementById('filter-month').value;
             } else {
-                return document.getElementById('filter-year').value;  // 'YYYY'
+                return document.getElementById('filter-year').value;
             }
         }
 
@@ -1058,10 +1207,14 @@
 
         function updateMajorOptions() {
             const majorSelect = document.getElementById('input-major');
+            const currentMajor = majorSelect.value;
             const majorObj = categories[formScope]?.[formType] || {};
             const majors = Object.keys(majorObj);
 
             majorSelect.innerHTML = majors.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (currentMajor && majors.includes(currentMajor)) {
+                majorSelect.value = currentMajor;
+            }
             updateMinorOptions();
         }
 
@@ -1077,7 +1230,9 @@
                 return;
             }
 
-            selectedMinor = minors[0];
+            if (!minors.includes(selectedMinor)) {
+                selectedMinor = minors[0];
+            }
             document.getElementById('input-minor').value = selectedMinor;
 
             renderMinorChips(minors);
@@ -1090,9 +1245,9 @@
             container.innerHTML = minors.map(minor => {
                 const isSelected = minor === selectedMinor;
                 return `
-                    <button type="button" onclick="selectMinorChip('${minor}')"
+                    <button type="button" onclick="selectMinorChip('${escapeHtmlAttr(minor)}')"
                         class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${isSelected ? activeBg : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
-                        ${minor}
+                        ${escapeHtml(minor)}
                     </button>
                 `;
             }).join('');
@@ -1153,7 +1308,6 @@
             document.getElementById('input-amount').value = '';
             document.getElementById('input-memo').value = '';
 
-            // 입력한 날짜에 맞춰 필터 기간 동기화
             document.getElementById('filter-month').value = date.slice(0, 7);
             populateYearSelector(date.slice(0, 4));
 
@@ -1161,11 +1315,194 @@
             showToast(`${formScope === 'biz' ? '사업' : '개인'} ${formType === 'income' ? '수입' : '지출'} ${amount.toLocaleString()}원 등록 완료!`);
         }
 
-        function deleteTransaction(id) {
+        function deleteTransaction(id, event) {
+            if (event) event.stopPropagation();
             transactions = transactions.filter(t => t.id !== id);
             saveTransactions();
             refreshAll();
             showToast('거래 내역이 삭제되었습니다.', 'info');
+        }
+
+        // ==========================================
+        // 4-2. 기존 거래 내역 상세 수정 모달 제어
+        // ==========================================
+        function openEditModal(id) {
+            const tx = transactions.find(t => t.id === id);
+            if (!tx) return;
+
+            document.getElementById('edit-tx-id').value = tx.id;
+            document.getElementById('edit-date').value = tx.date;
+            document.getElementById('edit-amount').value = Number(tx.amount).toLocaleString('ko-KR');
+            document.getElementById('edit-memo').value = tx.memo || '';
+
+            const editMethodSelect = document.getElementById('edit-method');
+            const methodList = paymentMethods.includes(tx.method) ? paymentMethods : [tx.method, ...paymentMethods];
+            editMethodSelect.innerHTML = methodList.map(m => `<option value="${escapeHtmlAttr(m)}">${escapeHtml(m)}</option>`).join('');
+            editMethodSelect.value = tx.method;
+
+            editScope = tx.scope;
+            editType = tx.type;
+            editSelectedMinor = tx.minor;
+
+            updateEditModalUI(tx.major, tx.minor);
+
+            document.getElementById('edit-tx-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-tx-modal').classList.add('hidden');
+        }
+
+        function setEditScope(scope) {
+            editScope = scope;
+            updateEditModalUI();
+        }
+
+        function setEditType(type) {
+            editType = type;
+            updateEditModalUI();
+        }
+
+        function updateEditModalUI(preferredMajor = null, preferredMinor = null) {
+            const header = document.getElementById('edit-modal-header');
+            const btnBiz = document.getElementById('edit-scope-biz');
+            const btnLife = document.getElementById('edit-scope-life');
+            const saveBtn = document.getElementById('edit-save-btn');
+
+            if (editScope === 'biz') {
+                header.className = 'p-4 bg-biz-900 text-white flex items-center justify-between transition-colors';
+                btnBiz.className = 'py-2 rounded-lg text-sm font-bold transition-all bg-white text-biz-900 shadow-xs flex items-center justify-center gap-1.5';
+                btnLife.className = 'py-2 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
+                saveBtn.className = 'flex-[1.5] py-2.5 rounded-xl bg-biz-600 hover:bg-biz-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-1.5';
+            } else {
+                header.className = 'p-4 bg-life-900 text-white flex items-center justify-between transition-colors';
+                btnLife.className = 'py-2 rounded-lg text-sm font-bold transition-all bg-white text-life-900 shadow-xs flex items-center justify-center gap-1.5';
+                btnBiz.className = 'py-2 rounded-lg text-sm font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
+                saveBtn.className = 'flex-[1.5] py-2.5 rounded-xl bg-life-600 hover:bg-life-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-1.5';
+            }
+
+            const btnExp = document.getElementById('edit-type-expense');
+            const btnInc = document.getElementById('edit-type-income');
+
+            if (editType === 'expense') {
+                btnExp.className = 'py-2 rounded-xl text-sm font-bold border-2 border-rose-500 bg-rose-50 text-rose-700 transition-all flex items-center justify-center gap-1.5';
+                btnInc.className = 'py-2 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5';
+            } else {
+                btnInc.className = 'py-2 rounded-xl text-sm font-bold border-2 border-blue-500 bg-blue-50 text-blue-700 transition-all flex items-center justify-center gap-1.5';
+                btnExp.className = 'py-2 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5';
+            }
+
+            const majorSelect = document.getElementById('edit-major');
+            const currentVal = preferredMajor || majorSelect.value;
+            const majorObj = categories[editScope]?.[editType] || {};
+            let majors = Object.keys(majorObj);
+
+            if (preferredMajor && !majors.includes(preferredMajor)) {
+                majors = [preferredMajor, ...majors];
+            }
+
+            majorSelect.innerHTML = majors.map(m => `<option value="${escapeHtmlAttr(m)}">${escapeHtml(m)}</option>`).join('');
+            if (currentVal && majors.includes(currentVal)) {
+                majorSelect.value = currentVal;
+            }
+
+            updateEditMinorOptions(preferredMinor);
+            lucide.createIcons();
+        }
+
+        function updateEditMinorOptions(preferredMinor = null) {
+            const major = document.getElementById('edit-major').value;
+            let minors = [...(categories[editScope]?.[editType]?.[major] || [])];
+
+            if (preferredMinor && !minors.includes(preferredMinor)) {
+                minors = [preferredMinor, ...minors];
+            }
+
+            const container = document.getElementById('edit-minor-chips-container');
+
+            if (minors.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-400">등록된 소분류가 없습니다.</span>`;
+                editSelectedMinor = preferredMinor || '일반';
+                document.getElementById('edit-minor').value = editSelectedMinor;
+                return;
+            }
+
+            if (preferredMinor && minors.includes(preferredMinor)) {
+                editSelectedMinor = preferredMinor;
+            } else if (!minors.includes(editSelectedMinor)) {
+                editSelectedMinor = minors[0];
+            }
+
+            document.getElementById('edit-minor').value = editSelectedMinor;
+            renderEditMinorChips(minors);
+        }
+
+        function renderEditMinorChips(minors) {
+            const container = document.getElementById('edit-minor-chips-container');
+            const activeBg = editScope === 'biz' ? 'bg-biz-600 text-white border-biz-600 shadow-xs' : 'bg-life-600 text-white border-life-600 shadow-xs';
+
+            container.innerHTML = minors.map(minor => {
+                const isSelected = minor === editSelectedMinor;
+                return `
+                    <button type="button" onclick="selectEditMinorChip('${escapeHtmlAttr(minor)}')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${isSelected ? activeBg : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                        ${escapeHtml(minor)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectEditMinorChip(minor) {
+            editSelectedMinor = minor;
+            document.getElementById('edit-minor').value = minor;
+            const major = document.getElementById('edit-major').value;
+            let minors = [...(categories[editScope]?.[editType]?.[major] || [])];
+            if (!minors.includes(minor)) minors = [minor, ...minors];
+            renderEditMinorChips(minors);
+        }
+
+        function handleEditTxSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-tx-id').value;
+            const idx = transactions.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            const date = document.getElementById('edit-date').value;
+            const method = document.getElementById('edit-method').value;
+            const major = document.getElementById('edit-major').value;
+            const minor = document.getElementById('edit-minor').value || '일반';
+            const amount = Number(document.getElementById('edit-amount').value.replace(/[^0-9]/g, ''));
+            const memo = document.getElementById('edit-memo').value.trim();
+
+            if (!amount || amount <= 0) {
+                showToast('금액을 올바르게 입력해주세요.', 'error');
+                return;
+            }
+
+            transactions[idx] = {
+                ...transactions[idx],
+                date,
+                scope: editScope,
+                type: editType,
+                major,
+                minor,
+                amount,
+                method,
+                memo: memo || `${major} (${minor})`
+            };
+
+            saveTransactions();
+            populateYearSelector(date.slice(0, 4));
+            refreshAll();
+            closeEditModal();
+            showToast('거래 내역이 수정되었습니다.');
+        }
+
+        function deleteFromEditModal() {
+            const id = document.getElementById('edit-tx-id').value;
+            deleteTransaction(id);
+            closeEditModal();
         }
 
         // ==========================================
@@ -1202,7 +1539,7 @@
         }
 
         function getFilteredTransactions(ignorePeriod = false) {
-            const prefix = getActivePeriodPrefix(); // 'YYYY-MM' or 'YYYY'
+            const prefix = getActivePeriodPrefix();
             return transactions.filter(tx => {
                 const matchScope = globalScope === 'all' || tx.scope === globalScope;
                 const matchPeriod = ignorePeriod || !prefix || tx.date.startsWith(prefix);
@@ -1218,7 +1555,7 @@
         }
 
         // ==========================================
-        // 6. KPI 요약 카드 업데이트 (월별 / 연도별 대응)
+        // 6. KPI 요약 카드 업데이트
         // ==========================================
         function updateKPIs() {
             const txs = getFilteredTransactions();
@@ -1282,7 +1619,7 @@
         }
 
         // ==========================================
-        // 7. 거래 내역 리스트 렌더링
+        // 7. 거래 내역 리스트 렌더링 (항목 클릭 시 수정창 오픈)
         // ==========================================
         function updateListMajorFilter() {
             const txs = getFilteredTransactions();
@@ -1291,7 +1628,7 @@
             const current = select.value;
 
             select.innerHTML = `<option value="all">모든 대분류</option>` + 
-                majors.map(m => `<option value="${m}">${m}</option>`).join('');
+                majors.map(m => `<option value="${escapeHtmlAttr(m)}">${escapeHtml(m)}</option>`).join('');
             
             if (majors.includes(current)) select.value = current;
         }
@@ -1339,7 +1676,8 @@
                 const sign = isIncome ? '+' : '-';
 
                 return `
-                    <div class="p-3.5 sm:px-5 hover:bg-slate-50/90 transition flex items-center justify-between gap-3 group">
+                    <div onclick="openEditModal('${tx.id}')" role="button" tabindex="0"
+                        class="p-3.5 sm:px-5 hover:bg-blue-50/40 active:bg-blue-50/70 transition flex items-center justify-between gap-3 group cursor-pointer">
                         <div class="flex items-center gap-3 min-w-0">
                             <!-- 날짜 및 구분 뱃지 -->
                             <div class="flex flex-col items-center shrink-0 w-12">
@@ -1352,17 +1690,17 @@
                             <!-- 카테고리 & 메모 -->
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="text-xs font-extrabold text-slate-800">${tx.major}</span>
+                                    <span class="text-xs font-extrabold text-slate-800">${escapeHtml(tx.major)}</span>
                                     <span class="text-slate-300 text-xs">›</span>
-                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${tx.minor}</span>
-                                    <span class="text-[11px] text-slate-400 hidden sm:inline">· ${tx.method}</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(tx.minor)}</span>
+                                    <span class="text-[11px] text-slate-400 hidden sm:inline">· ${escapeHtml(tx.method)}</span>
                                 </div>
-                                <p class="text-sm font-medium text-slate-700 truncate mt-1">${tx.memo}</p>
+                                <p class="text-sm font-medium text-slate-700 truncate mt-1">${escapeHtml(tx.memo)}</p>
                             </div>
                         </div>
 
-                        <!-- 금액 및 삭제 버튼 -->
-                        <div class="flex items-center gap-3 shrink-0">
+                        <!-- 금액 및 수정/삭제 아이콘 -->
+                        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                             <div class="text-right">
                                 <div class="text-sm sm:text-base font-extrabold ${amountClass} tabular-nums">
                                     ${sign}${tx.amount.toLocaleString()}원
@@ -1371,7 +1709,11 @@
                                     ${isIncome ? '수입' : '지출'}
                                 </span>
                             </div>
-                            <button onclick="deleteTransaction('${tx.id}')" title="삭제"
+                            <button type="button" onclick="event.stopPropagation(); openEditModal('${tx.id}')" title="수정"
+                                class="p-2 rounded-xl text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="deleteTransaction('${tx.id}', event)" title="삭제"
                                 class="p-2 rounded-xl text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
@@ -1384,7 +1726,7 @@
         }
 
         // ==========================================
-        // 8. Chart.js 통계 차트 (월별 / 연도별 집계 지원)
+        // 8. Chart.js 통계 차트
         // ==========================================
         function renderCharts() {
             renderTrendChart();
@@ -1401,7 +1743,6 @@
             let monthKeys = [];
 
             if (periodMode === 'month') {
-                // 월별 모드: 선택 월 기준 최근 6개월 추이
                 titleEl.textContent = '최근 6개월 수입 · 지출 추이';
                 subEl.textContent = '선택한 월 포함 최근 6개월 흐름';
 
@@ -1415,7 +1756,6 @@
                     labels.push(`${d.getMonth() + 1}월`);
                 }
             } else {
-                // 연도별 모드: 선택한 연도의 1월 ~ 12월 전체 추이
                 const selectedYear = document.getElementById('filter-year').value;
                 titleEl.textContent = `${selectedYear}년 월별 수입 · 지출 추이`;
                 subEl.textContent = `${selectedYear}년 1월 ~ 12월 연간 흐름`;
@@ -1492,7 +1832,6 @@
             const targetType = document.getElementById('stats-type-select').value;
             const txs = getFilteredTransactions().filter(t => t.type === targetType);
 
-            // 도넛 차트 제목에 현재 집계 기간 표시
             const periodLabel = getActivePeriodLabel();
             document.getElementById('doughnut-chart-title').textContent = `대분류별 비중 (${periodLabel})`;
             document.getElementById('drilldown-period-badge').textContent = `(${periodLabel} 집계)`;
@@ -1554,7 +1893,7 @@
 
             const drillSelect = document.getElementById('drilldown-major-select');
             const prevVal = drillSelect.value;
-            drillSelect.innerHTML = labels.map(l => `<option value="${l}">${l}</option>`).join('');
+            drillSelect.innerHTML = labels.map(l => `<option value="${escapeHtmlAttr(l)}">${escapeHtml(l)}</option>`).join('');
             if (labels.includes(prevVal)) drillSelect.value = prevVal;
 
             renderMinorBreakdown();
@@ -1593,7 +1932,7 @@
                         <div class="flex items-center justify-between text-xs">
                             <div class="flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-600 font-bold text-[10px] flex items-center justify-center">${idx + 1}</span>
-                                <span class="font-bold text-slate-800">${minor}</span>
+                                <span class="font-bold text-slate-800">${escapeHtml(minor)}</span>
                             </div>
                             <div class="font-extrabold text-slate-900">
                                 ${amt.toLocaleString()}원 <span class="text-slate-400 font-medium ml-1">(${pct}%)</span>
@@ -1608,7 +1947,7 @@
         }
 
         // ==========================================
-        // 9. 카테고리 및 결제수단 통합 관리 모달
+        // 9. 카테고리(대/소분류 순서 & 이름 편집) 및 결제수단 통합 관리 모달
         // ==========================================
         function openCategoryModal(initialTab = 'categories') {
             document.getElementById('cat-modal-scope').value = formScope;
@@ -1622,6 +1961,7 @@
             document.getElementById('category-modal').classList.add('hidden');
             updateMajorOptions();
             renderPaymentMethodOptions();
+            refreshAll();
         }
 
         function switchManageModalTab(tab) {
@@ -1650,33 +1990,71 @@
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
             const majorObj = categories[scope][type];
+            const entries = Object.entries(majorObj);
             const container = document.getElementById('category-manager-list');
 
-            container.innerHTML = Object.entries(majorObj).map(([major, minors]) => `
-                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-sm text-slate-900">${major}</span>
-                        <button onclick="deleteMajorCategory('${major}')" class="text-xs text-rose-500 hover:text-rose-700 font-semibold px-2 py-1 rounded hover:bg-rose-50">
-                            대분류 삭제
+            container.innerHTML = entries.map(([major, minors], mIdx) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                    <!-- 대분류 헤더: 순서 이동(▲/▼) + 이름 인라인 수정 + 삭제 -->
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg p-0.5 shrink-0">
+                            <button type="button" onclick="moveMajorCategory(${mIdx}, -1)" ${mIdx === 0 ? 'disabled' : ''}
+                                class="p-1 rounded hover:bg-slate-100 text-slate-600 disabled:opacity-25" title="대분류 위로 이동">
+                                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="moveMajorCategory(${mIdx}, 1)" ${mIdx === entries.length - 1 ? 'disabled' : ''}
+                                class="p-1 rounded hover:bg-slate-100 text-slate-600 disabled:opacity-25" title="대분류 아래로 이동">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <input type="text" value="${escapeHtmlAttr(major)}"
+                            onchange="renameMajorCategory(${mIdx}, this.value)"
+                            onkeydown="if(event.key==='Enter'){this.blur();}"
+                            class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-bold text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                        <button type="button" onclick="deleteMajorCategory(${mIdx})"
+                            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="대분류 삭제">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
+
+                    <!-- 소분류 목록: 좌/우(◀/▶) 순서 이동 + 클릭 이름 수정 + 삭제 -->
                     <div class="flex flex-wrap gap-1.5">
-                        ${minors.map(minor => `
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">
-                                ${minor}
-                                <button onclick="deleteMinorCategory('${major}', '${minor}')" class="text-slate-400 hover:text-rose-600 ml-0.5">×</button>
+                        ${minors.map((minor, sIdx) => `
+                            <span class="inline-flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">
+                                <button type="button" onclick="moveMinorCategory(${mIdx}, ${sIdx}, -1)" ${sIdx === 0 ? 'disabled' : ''}
+                                    class="p-0.5 rounded hover:bg-slate-100 text-slate-500 disabled:opacity-25" title="앞으로 이동">
+                                    <i data-lucide="chevron-left" class="w-3 h-3"></i>
+                                </button>
+                                <button type="button" onclick="moveMinorCategory(${mIdx}, ${sIdx}, 1)" ${sIdx === minors.length - 1 ? 'disabled' : ''}
+                                    class="p-0.5 rounded hover:bg-slate-100 text-slate-500 disabled:opacity-25" title="뒤로 이동">
+                                    <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                                </button>
+                                <span onclick="openRenameMinorModal(${mIdx}, ${sIdx})" title="클릭하여 소분류 이름 수정"
+                                    class="cursor-pointer hover:text-blue-600 hover:underline px-0.5 font-semibold">
+                                    ${escapeHtml(minor)}
+                                </span>
+                                <button type="button" onclick="deleteMinorCategory(${mIdx}, ${sIdx})"
+                                    class="text-slate-400 hover:text-rose-600 ml-0.5 font-bold" title="소분류 삭제">×</button>
                             </span>
                         `).join('')}
                     </div>
+
+                    <!-- 새 소분류 추가 입력창 -->
                     <div class="flex gap-1.5 pt-1">
-                        <input type="text" id="new-minor-${major}" placeholder="새 소분류 입력"
+                        <input type="text" id="new-minor-idx-${mIdx}" placeholder="새 소분류 입력"
+                            onkeydown="if(event.key==='Enter'){event.preventDefault(); addMinorCategory(${mIdx});}"
                             class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <button onclick="addMinorCategory('${major}')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                        <button type="button" onclick="addMinorCategory(${mIdx})"
+                            class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
                             + 추가
                         </button>
                     </div>
                 </div>
             `).join('');
+
+            lucide.createIcons();
         }
 
         function addMajorCategory() {
@@ -1698,22 +2076,80 @@
             showToast(`'${name}' 대분류가 추가되었습니다.`);
         }
 
-        function deleteMajorCategory(major) {
+        // 대분류 순서 이동 (기존 항목 순서 편집)
+        function moveMajorCategory(mIdx, direction) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
-            if (Object.keys(categories[scope][type]).length <= 1) {
-                showToast('최소 1개 이상의 대분류가 필요합니다.', 'error');
-                return;
-            }
-            delete categories[scope][type][major];
+            const entries = Object.entries(categories[scope][type]);
+            const targetIdx = mIdx + direction;
+
+            if (targetIdx < 0 || targetIdx >= entries.length) return;
+
+            const temp = entries[mIdx];
+            entries[mIdx] = entries[targetIdx];
+            entries[targetIdx] = temp;
+
+            categories[scope][type] = Object.fromEntries(entries);
             saveCategories();
             renderCategoryManager();
         }
 
-        function addMinorCategory(major) {
+        // 대분류 이름 수정 (기존 거래 내역의 대분류명도 일괄 동기화)
+        function renameMajorCategory(mIdx, newValue) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
-            const input = document.getElementById(`new-minor-${major}`);
+            const entries = Object.entries(categories[scope][type]);
+            const [oldName, minors] = entries[mIdx];
+            const trimmed = newValue.trim();
+
+            if (!trimmed || trimmed === oldName) {
+                renderCategoryManager();
+                return;
+            }
+
+            if (categories[scope][type][trimmed]) {
+                showToast('이미 동일한 이름의 대분류가 있습니다.', 'error');
+                renderCategoryManager();
+                return;
+            }
+
+            entries[mIdx] = [trimmed, minors];
+            categories[scope][type] = Object.fromEntries(entries);
+            saveCategories();
+
+            let updatedTxCount = 0;
+            transactions.forEach(tx => {
+                if (tx.scope === scope && tx.type === type && tx.major === oldName) {
+                    tx.major = trimmed;
+                    updatedTxCount++;
+                }
+            });
+            if (updatedTxCount > 0) saveTransactions();
+
+            renderCategoryManager();
+            showToast(`'${trimmed}'(으)로 변경되었습니다.${updatedTxCount > 0 ? ` (기존 내역 ${updatedTxCount}건 반영)` : ''}`);
+        }
+
+        function deleteMajorCategory(mIdx) {
+            const scope = document.getElementById('cat-modal-scope').value;
+            const type = document.getElementById('cat-modal-type').value;
+            const keys = Object.keys(categories[scope][type]);
+            if (keys.length <= 1) {
+                showToast('최소 1개 이상의 대분류가 필요합니다.', 'error');
+                return;
+            }
+            const targetMajor = keys[mIdx];
+            delete categories[scope][type][targetMajor];
+            saveCategories();
+            renderCategoryManager();
+            showToast(`'${targetMajor}' 대분류가 삭제되었습니다.`, 'info');
+        }
+
+        function addMinorCategory(mIdx) {
+            const scope = document.getElementById('cat-modal-scope').value;
+            const type = document.getElementById('cat-modal-type').value;
+            const major = Object.keys(categories[scope][type])[mIdx];
+            const input = document.getElementById(`new-minor-idx-${mIdx}`);
             const name = input.value.trim();
 
             if (!name) return;
@@ -1721,13 +2157,94 @@
                 categories[scope][type][major].push(name);
                 saveCategories();
                 renderCategoryManager();
+                showToast(`'${name}' 소분류가 추가되었습니다.`);
+            } else {
+                showToast('이미 존재하는 소분류입니다.', 'error');
             }
         }
 
-        function deleteMinorCategory(major, minor) {
+        // 소분류 순서 이동 (기존 항목 순서 편집)
+        function moveMinorCategory(mIdx, sIdx, direction) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
-            categories[scope][type][major] = categories[scope][type][major].filter(m => m !== minor);
+            const major = Object.keys(categories[scope][type])[mIdx];
+            const minors = categories[scope][type][major];
+            const targetIdx = sIdx + direction;
+
+            if (targetIdx < 0 || targetIdx >= minors.length) return;
+
+            const temp = minors[sIdx];
+            minors[sIdx] = minors[targetIdx];
+            minors[targetIdx] = temp;
+
+            saveCategories();
+            renderCategoryManager();
+        }
+
+        // 소분류 이름 수정 모달 (prompt() 미사용)
+        function openRenameMinorModal(mIdx, sIdx) {
+            const scope = document.getElementById('cat-modal-scope').value;
+            const type = document.getElementById('cat-modal-type').value;
+            const major = Object.keys(categories[scope][type])[mIdx];
+            const oldName = categories[scope][type][major][sIdx];
+
+            document.getElementById('rename-minor-mIdx').value = mIdx;
+            document.getElementById('rename-minor-sIdx').value = sIdx;
+            const input = document.getElementById('rename-minor-input');
+            input.value = oldName;
+
+            document.getElementById('rename-minor-modal').classList.remove('hidden');
+            lucide.createIcons();
+            setTimeout(() => { input.focus(); input.select(); }, 50);
+        }
+
+        function closeRenameMinorModal() {
+            document.getElementById('rename-minor-modal').classList.add('hidden');
+        }
+
+        function submitRenameMinorModal(e) {
+            e.preventDefault();
+            const mIdx = Number(document.getElementById('rename-minor-mIdx').value);
+            const sIdx = Number(document.getElementById('rename-minor-sIdx').value);
+            const scope = document.getElementById('cat-modal-scope').value;
+            const type = document.getElementById('cat-modal-type').value;
+            const major = Object.keys(categories[scope][type])[mIdx];
+            const minors = categories[scope][type][major];
+            const oldName = minors[sIdx];
+
+            const trimmed = document.getElementById('rename-minor-input').value.trim();
+            if (!trimmed || trimmed === oldName) {
+                closeRenameMinorModal();
+                return;
+            }
+
+            if (minors.includes(trimmed)) {
+                showToast('이미 동일한 이름의 소분류가 존재합니다.', 'error');
+                return;
+            }
+
+            minors[sIdx] = trimmed;
+            saveCategories();
+
+            let updatedTxCount = 0;
+            transactions.forEach(tx => {
+                if (tx.scope === scope && tx.type === type && tx.major === major && tx.minor === oldName) {
+                    tx.minor = trimmed;
+                    updatedTxCount++;
+                }
+            });
+            if (updatedTxCount > 0) saveTransactions();
+
+            closeRenameMinorModal();
+            renderCategoryManager();
+            showToast(`소분류가 '${trimmed}'(으)로 수정되었습니다.${updatedTxCount > 0 ? ` (기존 내역 ${updatedTxCount}건 반영)` : ''}`);
+        }
+
+        function deleteMinorCategory(mIdx, sIdx) {
+            const scope = document.getElementById('cat-modal-scope').value;
+            const type = document.getElementById('cat-modal-type').value;
+            const major = Object.keys(categories[scope][type])[mIdx];
+            categories[scope][type][major].splice(sIdx, 1);
             saveCategories();
             renderCategoryManager();
         }
@@ -1737,7 +2254,6 @@
             const container = document.getElementById('payment-methods-manager-list');
             container.innerHTML = paymentMethods.map((method, idx) => `
                 <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                    <!-- 순서 이동 버튼 -->
                     <div class="flex flex-col gap-0.5 shrink-0">
                         <button type="button" onclick="movePaymentMethod(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
                             class="p-1 rounded hover:bg-slate-200 text-slate-600 disabled:opacity-25" title="위로 이동">
@@ -1749,13 +2265,11 @@
                         </button>
                     </div>
 
-                    <!-- 이름 인라인 수정 입력창 -->
-                    <input type="text" value="${method}"
+                    <input type="text" value="${escapeHtmlAttr(method)}"
                         onchange="renamePaymentMethod(${idx}, this.value)"
                         onkeydown="if(event.key==='Enter'){this.blur();}"
                         class="flex-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
 
-                    <!-- 삭제 버튼 -->
                     <button type="button" onclick="deletePaymentMethod(${idx})"
                         class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="결제수단 삭제">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1798,6 +2312,12 @@
 
             paymentMethods[idx] = trimmed;
             savePaymentMethods();
+
+            transactions.forEach(tx => {
+                if (tx.method === oldName) tx.method = trimmed;
+            });
+            saveTransactions();
+
             renderPaymentMethodOptions(trimmed);
             renderPaymentMethodsManager();
             showToast(`'${trimmed}'(으)로 수정되었습니다.`);
@@ -1830,7 +2350,7 @@
         }
 
         // ==========================================
-        // 10. JSON 전체 백업 / 복원 (업데이트 대비) 및 CSV 내보내기
+        // 10. JSON 전체 백업 / 복원 및 CSV 내보내기
         // ==========================================
         function exportBackupJSON() {
             const now = new Date();
@@ -1838,7 +2358,7 @@
 
             const backupPayload = {
                 app: 'BizLifeSmartLedger',
-                version: '1.2',
+                version: '1.3',
                 exportedAt: now.toISOString(),
                 transactionCount: transactions.length,
                 data: {
@@ -1865,7 +2385,7 @@
 
         function triggerRestoreJSON() {
             const fileInput = document.getElementById('json-restore-input');
-            fileInput.value = ''; // 동일 파일 재선택 허용
+            fileInput.value = '';
             fileInput.click();
         }
 
@@ -1878,7 +2398,6 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
 
-                    // 유효성 검증
                     const restoredTx = parsed?.data?.transactions || (Array.isArray(parsed) ? parsed : null);
                     const restoredCats = parsed?.data?.categories || null;
                     const restoredMethods = parsed?.data?.paymentMethods || null;
@@ -1895,11 +2414,10 @@
                         exportedAt: parsed.exportedAt || '알 수 없음'
                     };
 
-                    // 복원 확인 모달 표시
                     const infoBox = document.getElementById('restore-preview-info');
                     const dateText = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString('ko-KR') : '날짜 정보 없음';
                     infoBox.innerHTML = `
-                        <div class="flex justify-between"><span>파일명:</span><strong class="truncate max-w-[180px]">${file.name}</strong></div>
+                        <div class="flex justify-between"><span>파일명:</span><strong class="truncate max-w-[180px]">${escapeHtml(file.name)}</strong></div>
                         <div class="flex justify-between"><span>백업 일시:</span><strong>${dateText}</strong></div>
                         <div class="flex justify-between"><span>포함된 거래 내역:</span><strong class="text-blue-600">${restoredTx.length}건</strong></div>
                         <div class="flex justify-between"><span>사용자 카테고리:</span><strong>${restoredCats ? '포함됨' : '미포함'}</strong></div>
@@ -2048,7 +2566,7 @@
         }
 
         // ==========================================
-        // 11. 갤럭시 Z 폴드 커버/메인 디스플레이 반응형 제어
+        // 11. 반응형 레이아웃 및 유틸리티
         // ==========================================
         function setMobileTab(tab) {
             mobileTab = tab;
@@ -2071,19 +2589,6 @@
                     btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white transition';
                 } else {
                     btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
-                }
-            });
-            updateResponsiveLayout();
-        }
-
-        function setDesktopRightTab(tab) {
-            desktopRightTab = tab;
-            ['both', 'list', 'stats'].forEach(t => {
-                const btn = document.getElementById(`desk-tab-${t}`);
-                if (t === tab) {
-                    btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white transition';
-                } else {
-                    btn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
                 }
             });
             updateResponsiveLayout();
@@ -2120,16 +2625,29 @@
 
         window.addEventListener('resize', updateResponsiveLayout);
 
-        // ==========================================
-        // 12. 커스텀 토스트 메시지
-        // ==========================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;');
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             
             const bgClass = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-slate-800' : 'bg-slate-900');
             toast.className = `${bgClass} text-white text-sm font-bold px-4 py-3 rounded-xl shadow-lg flex items-center justify-between gap-2 transition-all duration-300 pointer-events-auto`;
-            toast.innerHTML = `<span>${message}</span>`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
 
             container.appendChild(toast);
             setTimeout(() => {
