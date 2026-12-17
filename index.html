@@ -387,6 +387,35 @@
 
                 <!-- 1. 통계 분석 섹션 -->
                 <div id="section-stats" class="space-y-4">
+                    <!-- 대분류 선택 합계 필터 (가로 전체 너비 박스) -->
+                    <div id="stats-major-filter-panel" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+                                <h3 class="text-sm font-bold text-slate-800">대분류 선택 합계 필터</h3>
+                                <span id="stats-filter-period-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                                    당월 지출 기준
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="selectAllStatsMajors(true)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                        전체 선택
+                                    </button>
+                                    <button type="button" onclick="selectAllStatsMajors(false)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                        전체 해제
+                                    </button>
+                                </div>
+                                <span id="stats-selected-sum-badge" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
+                                    선택 합계: 0원 (0건)
+                                </span>
+                            </div>
+                        </div>
+                        <div id="stats-major-checkboxes" class="flex flex-wrap gap-2">
+                            <!-- 체크박스 동적 렌더링 -->
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <!-- 수입 vs 지출 추이 차트 -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
@@ -402,14 +431,14 @@
                             </div>
                         </div>
 
-                        <!-- 대분류별 비중 도넛 차트 -->
+                        <!-- 대분류별 비중 도넛 차트 (원본 레이아웃 유지) -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
                             <div class="flex items-center justify-between mb-3">
                                 <div>
                                     <h3 id="doughnut-chart-title" class="text-sm font-bold text-slate-800">대분류별 비중 (당월 기준)</h3>
                                     <p class="text-[11px] text-slate-400">항목 클릭 시 하단 소분류 상세 표시</p>
                                 </div>
-                                <select id="stats-type-select" onchange="renderCharts()" class="text-xs font-bold bg-slate-100 border-none rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
+                                <select id="stats-type-select" onchange="onStatsTypeChange()" class="text-xs font-bold bg-slate-100 border-none rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
                                     <option value="expense">지출 분석</option>
                                     <option value="income">수입 분석</option>
                                 </select>
@@ -532,11 +561,10 @@
     </nav>
 
     <!-- ========================================================= -->
-    <!-- 신규 모달: 기존 거래 내역 상세 수정 팝업 창 -->
+    <!-- 기존 거래 내역 상세 수정 팝업 창 -->
     <!-- ========================================================= -->
     <div id="edit-tx-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <!-- 모달 헤더 -->
             <div id="edit-modal-header" class="p-4 bg-biz-900 text-white flex items-center justify-between transition-colors">
                 <div class="flex items-center gap-2">
                     <i data-lucide="edit-3" class="w-5 h-5"></i>
@@ -550,7 +578,6 @@
             <form id="edit-tx-form" onsubmit="handleEditTxSubmit(event)" class="p-4 overflow-y-auto space-y-3.5 flex-1">
                 <input type="hidden" id="edit-tx-id">
 
-                <!-- 사업용 / 개인용 전환 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">장부 구분</label>
                     <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
@@ -565,7 +592,6 @@
                     </div>
                 </div>
 
-                <!-- 지출 / 수입 전환 -->
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" id="edit-type-expense" onclick="setEditType('expense')"
                         class="py-2 rounded-xl text-sm font-bold border-2 border-rose-500 bg-rose-50 text-rose-700 transition-all flex items-center justify-center gap-1.5">
@@ -577,7 +603,6 @@
                     </button>
                 </div>
 
-                <!-- 날짜 & 결제수단 -->
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">날짜</label>
@@ -591,7 +616,6 @@
                     </div>
                 </div>
 
-                <!-- 대분류 선택 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">대분류</label>
                     <select id="edit-major" onchange="updateEditMinorOptions()" required
@@ -599,7 +623,6 @@
                     </select>
                 </div>
 
-                <!-- 소분류 선택 -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="text-xs font-bold text-slate-600">소분류</label>
@@ -609,7 +632,6 @@
                     <input type="hidden" id="edit-minor" required>
                 </div>
 
-                <!-- 금액 수정 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">금액 (원)</label>
                     <div class="relative">
@@ -620,14 +642,12 @@
                     </div>
                 </div>
 
-                <!-- 거래처 / 메모 수정 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">거래처 / 상세 메모</label>
                     <input type="text" id="edit-memo" placeholder="거래처 또는 상세 메모 입력"
                         class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <!-- 하단 버튼 영역: 삭제 / 취소 / 저장 -->
                 <div class="pt-2 flex items-center gap-2">
                     <button type="button" onclick="deleteFromEditModal()"
                         class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1 shrink-0">
@@ -646,10 +666,9 @@
         </div>
     </div>
 
-    <!-- 모달 1: 카테고리 및 결제수단 통합 관리 모달 (순서 편집 기능 강화) -->
+    <!-- 모달 1: 카테고리 및 결제수단 통합 관리 모달 -->
     <div id="category-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-            <!-- 모달 상단 헤더 -->
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
                     <i data-lucide="sliders-horizontal" class="w-5 h-5 text-blue-600"></i> 분류 및 결제수단 관리
@@ -659,7 +678,6 @@
                 </button>
             </div>
 
-            <!-- 상단 2개 탭 스위처 -->
             <div class="px-4 pt-3 bg-white border-b border-slate-100">
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-3">
                     <button type="button" id="modal-tab-categories" onclick="switchManageModalTab('categories')"
@@ -673,7 +691,6 @@
                 </div>
             </div>
 
-            <!-- 탭 1 콘텐츠: 카테고리 관리 (대분류 & 소분류 순서 편집, 이름 수정, 추가/삭제) -->
             <div id="modal-body-categories" class="p-4 overflow-y-auto space-y-4 flex-1">
                 <div class="grid grid-cols-2 gap-2">
                     <select id="cat-modal-scope" onchange="renderCategoryManager()" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold bg-white">
@@ -702,7 +719,6 @@
                 <div id="category-manager-list" class="space-y-3"></div>
             </div>
 
-            <!-- 탭 2 콘텐츠: 결제수단 관리 -->
             <div id="modal-body-methods" class="hidden p-4 overflow-y-auto space-y-4 flex-1">
                 <p class="text-xs text-slate-500 leading-relaxed">
                     자주 사용하는 카드, 계좌, 정산 채널을 추가하거나 이름을 수정하고 위/아래 화살표로 노출 순서를 조정할 수 있습니다.
@@ -967,6 +983,9 @@
         let editScope = 'biz';
         let editType = 'expense';
         let editSelectedMinor = '';
+
+        // 통계 대분류 체크박스 필터 상태 (key: `${scope}_${type}_${periodPrefix}`, value: Set of unchecked majors)
+        let statsUncheckedMajors = new Set();
 
         // Chart.js 인스턴스
         let trendChartInstance = null;
@@ -1534,6 +1553,7 @@
                 badge.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5"></i><span>통합 장부 (사업 + 개인)</span>`;
             }
 
+            statsUncheckedMajors.clear();
             lucide.createIcons();
             refreshAll();
         }
@@ -1679,7 +1699,6 @@
                     <div onclick="openEditModal('${tx.id}')" role="button" tabindex="0"
                         class="p-3.5 sm:px-5 hover:bg-blue-50/40 active:bg-blue-50/70 transition flex items-center justify-between gap-3 group cursor-pointer">
                         <div class="flex items-center gap-3 min-w-0">
-                            <!-- 날짜 및 구분 뱃지 -->
                             <div class="flex flex-col items-center shrink-0 w-12">
                                 <span class="text-xs font-bold text-slate-400">${tx.date.slice(5).replace('-', '/')}</span>
                                 <span class="mt-1 px-2 py-0.5 text-[10px] font-extrabold rounded-md border ${badgeClass}">
@@ -1687,7 +1706,6 @@
                                 </span>
                             </div>
 
-                            <!-- 카테고리 & 메모 -->
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-xs font-extrabold text-slate-800">${escapeHtml(tx.major)}</span>
@@ -1699,7 +1717,6 @@
                             </div>
                         </div>
 
-                        <!-- 금액 및 수정/삭제 아이콘 -->
                         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                             <div class="text-right">
                                 <div class="text-sm sm:text-base font-extrabold ${amountClass} tabular-nums">
@@ -1726,8 +1743,103 @@
         }
 
         // ==========================================
-        // 8. Chart.js 통계 차트
+        // 8. Chart.js 통계 차트 & 대분류 체크박스 필터
         // ==========================================
+        function onStatsTypeChange() {
+            statsUncheckedMajors.clear();
+            renderCharts();
+        }
+
+        function getStatsMajorEntries() {
+            const targetType = document.getElementById('stats-type-select').value;
+            const txs = getFilteredTransactions().filter(t => t.type === targetType);
+            const majorMap = {};
+            const countMap = {};
+            txs.forEach(t => {
+                majorMap[t.major] = (majorMap[t.major] || 0) + t.amount;
+                countMap[t.major] = (countMap[t.major] || 0) + 1;
+            });
+            return Object.entries(majorMap)
+                .map(([major, amount]) => ({ major, amount, count: countMap[major] || 0 }))
+                .sort((a, b) => b.amount - a.amount);
+        }
+
+        function toggleStatsMajor(major) {
+            if (statsUncheckedMajors.has(major)) {
+                statsUncheckedMajors.delete(major);
+            } else {
+                statsUncheckedMajors.add(major);
+            }
+            renderStatsMajorFilterPanel();
+            renderMinorBreakdown();
+        }
+
+        function selectAllStatsMajors(selectAll) {
+            const entries = getStatsMajorEntries();
+            if (selectAll) {
+                statsUncheckedMajors.clear();
+            } else {
+                statsUncheckedMajors = new Set(entries.map(e => e.major));
+            }
+            renderStatsMajorFilterPanel();
+            renderMinorBreakdown();
+        }
+
+        function renderStatsMajorFilterPanel() {
+            const targetType = document.getElementById('stats-type-select').value;
+            const typeLabel = targetType === 'income' ? '수입' : '지출';
+            const periodLabel = getActivePeriodLabel();
+            const entries = getStatsMajorEntries();
+            const palette = ['#1e3a8a', '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#64748b'];
+
+            const periodBadge = document.getElementById('stats-filter-period-badge');
+            if (periodBadge) {
+                periodBadge.textContent = `${periodLabel} ${typeLabel} 기준`;
+            }
+
+            const checkboxContainer = document.getElementById('stats-major-checkboxes');
+            if (checkboxContainer) {
+                if (entries.length === 0) {
+                    checkboxContainer.innerHTML = `<span class="text-xs text-slate-400 py-1">선택된 기간에 집계할 대분류가 없습니다.</span>`;
+                } else {
+                    checkboxContainer.innerHTML = entries.map((item, idx) => {
+                        const isChecked = !statsUncheckedMajors.has(item.major);
+                        const dotColor = palette[idx % palette.length];
+                        return `
+                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer select-none transition ${isChecked ? 'bg-slate-50 border-slate-300 text-slate-800 shadow-2xs' : 'bg-white border-slate-200 text-slate-400 line-through'}">
+                                <input type="checkbox" class="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer"
+                                    ${isChecked ? 'checked' : ''}
+                                    onchange="toggleStatsMajor('${escapeHtmlAttr(item.major)}')">
+                                <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor}; opacity: ${isChecked ? 1 : 0.35};"></span>
+                                <span>${escapeHtml(item.major)}</span>
+                                <span class="text-[11px] font-semibold ${isChecked ? 'text-slate-500' : 'text-slate-300'}">${item.amount.toLocaleString()}원</span>
+                            </label>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const totalAll = entries.reduce((sum, item) => sum + item.amount, 0);
+            const checkedEntries = entries.filter(item => !statsUncheckedMajors.has(item.major));
+            const selectedSum = checkedEntries.reduce((sum, item) => sum + item.amount, 0);
+            const selectedCount = checkedEntries.reduce((sum, item) => sum + item.count, 0);
+            const pct = totalAll > 0 ? ((selectedSum / totalAll) * 100).toFixed(1) : '0.0';
+
+            const sumBadge = document.getElementById('stats-selected-sum-badge');
+            if (sumBadge) {
+                sumBadge.textContent = `선택 합계: ${selectedSum.toLocaleString()}원 (${selectedCount}건 · ${pct}%)`;
+            }
+
+            // 하단 소분류 상세 순위 드롭다운 동기화
+            const drillSelect = document.getElementById('drilldown-major-select');
+            if (drillSelect) {
+                const checkedLabels = checkedEntries.map(e => e.major);
+                const prevVal = drillSelect.value;
+                drillSelect.innerHTML = checkedLabels.map(l => `<option value="${escapeHtmlAttr(l)}">${escapeHtml(l)}</option>`).join('');
+                if (checkedLabels.includes(prevVal)) drillSelect.value = prevVal;
+            }
+        }
+
         function renderCharts() {
             renderTrendChart();
             renderDoughnutChart();
@@ -1829,23 +1941,16 @@
 
         function renderDoughnutChart() {
             const ctx = document.getElementById('categoryDoughnutChart').getContext('2d');
-            const targetType = document.getElementById('stats-type-select').value;
-            const txs = getFilteredTransactions().filter(t => t.type === targetType);
+            const allEntries = getStatsMajorEntries();
+            const palette = ['#1e3a8a', '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#64748b'];
 
             const periodLabel = getActivePeriodLabel();
             document.getElementById('doughnut-chart-title').textContent = `대분류별 비중 (${periodLabel})`;
             document.getElementById('drilldown-period-badge').textContent = `(${periodLabel} 집계)`;
 
-            const majorMap = {};
-            txs.forEach(t => {
-                majorMap[t.major] = (majorMap[t.major] || 0) + t.amount;
-            });
-
-            const sortedEntries = Object.entries(majorMap).sort((a, b) => b[1] - a[1]);
-            const labels = sortedEntries.map(e => e[0]);
-            const data = sortedEntries.map(e => e[1]);
-
-            const palette = ['#1e3a8a', '#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#64748b'];
+            // 도넛 차트는 전체 대분류 비중을 원본 그대로 표시
+            const labels = allEntries.map(e => e.major);
+            const data = allEntries.map(e => e.amount);
 
             if (doughnutChartInstance) doughnutChartInstance.destroy();
 
@@ -1868,6 +1973,10 @@
                         if (elements.length > 0 && labels.length > 0) {
                             const idx = elements[0].index;
                             const clickedMajor = labels[idx];
+                            if (statsUncheckedMajors.has(clickedMajor)) {
+                                statsUncheckedMajors.delete(clickedMajor);
+                                renderStatsMajorFilterPanel();
+                            }
                             document.getElementById('drilldown-major-select').value = clickedMajor;
                             renderMinorBreakdown();
                         }
@@ -1891,11 +2000,7 @@
                 }
             });
 
-            const drillSelect = document.getElementById('drilldown-major-select');
-            const prevVal = drillSelect.value;
-            drillSelect.innerHTML = labels.map(l => `<option value="${escapeHtmlAttr(l)}">${escapeHtml(l)}</option>`).join('');
-            if (labels.includes(prevVal)) drillSelect.value = prevVal;
-
+            renderStatsMajorFilterPanel();
             renderMinorBreakdown();
         }
 
@@ -1905,7 +2010,7 @@
             const container = document.getElementById('minor-breakdown-list');
 
             if (!selectedMajor) {
-                container.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center col-span-2">선택된 기간의 집계 데이터가 없습니다.</p>`;
+                container.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center col-span-2">체크된 대분류가 없거나 집계 데이터가 없습니다.</p>`;
                 return;
             }
 
@@ -1995,7 +2100,6 @@
 
             container.innerHTML = entries.map(([major, minors], mIdx) => `
                 <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
-                    <!-- 대분류 헤더: 순서 이동(▲/▼) + 이름 인라인 수정 + 삭제 -->
                     <div class="flex items-center gap-2">
                         <div class="flex items-center gap-0.5 bg-white border border-slate-200 rounded-lg p-0.5 shrink-0">
                             <button type="button" onclick="moveMajorCategory(${mIdx}, -1)" ${mIdx === 0 ? 'disabled' : ''}
@@ -2019,7 +2123,6 @@
                         </button>
                     </div>
 
-                    <!-- 소분류 목록: 좌/우(◀/▶) 순서 이동 + 클릭 이름 수정 + 삭제 -->
                     <div class="flex flex-wrap gap-1.5">
                         ${minors.map((minor, sIdx) => `
                             <span class="inline-flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-2xs">
@@ -2041,7 +2144,6 @@
                         `).join('')}
                     </div>
 
-                    <!-- 새 소분류 추가 입력창 -->
                     <div class="flex gap-1.5 pt-1">
                         <input type="text" id="new-minor-idx-${mIdx}" placeholder="새 소분류 입력"
                             onkeydown="if(event.key==='Enter'){event.preventDefault(); addMinorCategory(${mIdx});}"
@@ -2076,7 +2178,6 @@
             showToast(`'${name}' 대분류가 추가되었습니다.`);
         }
 
-        // 대분류 순서 이동 (기존 항목 순서 편집)
         function moveMajorCategory(mIdx, direction) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
@@ -2094,7 +2195,6 @@
             renderCategoryManager();
         }
 
-        // 대분류 이름 수정 (기존 거래 내역의 대분류명도 일괄 동기화)
         function renameMajorCategory(mIdx, newValue) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
@@ -2125,6 +2225,11 @@
                 }
             });
             if (updatedTxCount > 0) saveTransactions();
+
+            if (statsUncheckedMajors.has(oldName)) {
+                statsUncheckedMajors.delete(oldName);
+                statsUncheckedMajors.add(trimmed);
+            }
 
             renderCategoryManager();
             showToast(`'${trimmed}'(으)로 변경되었습니다.${updatedTxCount > 0 ? ` (기존 내역 ${updatedTxCount}건 반영)` : ''}`);
@@ -2163,7 +2268,6 @@
             }
         }
 
-        // 소분류 순서 이동 (기존 항목 순서 편집)
         function moveMinorCategory(mIdx, sIdx, direction) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
@@ -2181,7 +2285,6 @@
             renderCategoryManager();
         }
 
-        // 소분류 이름 수정 모달 (prompt() 미사용)
         function openRenameMinorModal(mIdx, sIdx) {
             const scope = document.getElementById('cat-modal-scope').value;
             const type = document.getElementById('cat-modal-type').value;
@@ -2358,7 +2461,7 @@
 
             const backupPayload = {
                 app: 'BizLifeSmartLedger',
-                version: '1.3',
+                version: '1.4',
                 exportedAt: now.toISOString(),
                 transactionCount: transactions.length,
                 data: {
