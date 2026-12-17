@@ -387,12 +387,23 @@
 
                 <!-- 1. 통계 분석 섹션 -->
                 <div id="section-stats" class="space-y-4">
-                    <!-- 대분류 선택 합계 필터 (가로 전체 너비 박스) -->
+                    <!-- 대분류 선택 합계 필터 (가로 전체 너비 박스 + 상단 지출/수입 분석 전용 토글) -->
                     <div id="stats-major-filter-panel" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
                                 <h3 class="text-sm font-bold text-slate-800">대분류 선택 합계 필터</h3>
+                                <!-- 전용 지출/수입 분석 토글 버튼 -->
+                                <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200/80" role="group" aria-label="통계 분석 유형 선택">
+                                    <button type="button" id="stats-btn-expense" onclick="setStatsType('expense')"
+                                        class="px-3 py-1 rounded-lg text-xs font-bold transition-all bg-rose-600 text-white shadow-xs">
+                                        지출 분석
+                                    </button>
+                                    <button type="button" id="stats-btn-income" onclick="setStatsType('income')"
+                                        class="px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                                        수입 분석
+                                    </button>
+                                </div>
                                 <span id="stats-filter-period-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
                                     당월 지출 기준
                                 </span>
@@ -431,17 +442,16 @@
                             </div>
                         </div>
 
-                        <!-- 대분류별 비중 도넛 차트 (원본 레이아웃 유지) -->
+                        <!-- 대분류별 비중 도넛 차트 (드롭다운 제거, 깔끔한 읽기 전용 뱃지 표시) -->
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
                             <div class="flex items-center justify-between mb-3">
                                 <div>
                                     <h3 id="doughnut-chart-title" class="text-sm font-bold text-slate-800">대분류별 비중 (당월 기준)</h3>
                                     <p class="text-[11px] text-slate-400">항목 클릭 시 하단 소분류 상세 표시</p>
                                 </div>
-                                <select id="stats-type-select" onchange="onStatsTypeChange()" class="text-xs font-bold bg-slate-100 border-none rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
-                                    <option value="expense">지출 분석</option>
-                                    <option value="income">수입 분석</option>
-                                </select>
+                                <span id="doughnut-type-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 shrink-0">
+                                    지출
+                                </span>
                             </div>
                             <div class="relative h-56 w-full flex items-center justify-center">
                                 <canvas id="categoryDoughnutChart"></canvas>
@@ -983,8 +993,8 @@
         let editScope = 'biz';
         let editType = 'expense';
         let editSelectedMinor = '';
-
-        // 통계 대분류 체크박스 필터 상태 (key: `${scope}_${type}_${periodPrefix}`, value: Set of unchecked majors)
+        // 통계 대분류 체크박스 필터 상태 및 분석 유형 ('expense' | 'income')
+        let statsType = 'expense';
         let statsUncheckedMajors = new Set();
 
         // Chart.js 인스턴스
@@ -1745,13 +1755,35 @@
         // ==========================================
         // 8. Chart.js 통계 차트 & 대분류 체크박스 필터
         // ==========================================
-        function onStatsTypeChange() {
+        function setStatsType(type) {
+            statsType = type;
             statsUncheckedMajors.clear();
+
+            const btnExp = document.getElementById('stats-btn-expense');
+            const btnInc = document.getElementById('stats-btn-income');
+            const doughnutBadge = document.getElementById('doughnut-type-badge');
+
+            if (type === 'expense') {
+                if (btnExp) btnExp.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-rose-600 text-white shadow-xs';
+                if (btnInc) btnInc.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+                if (doughnutBadge) {
+                    doughnutBadge.textContent = '지출';
+                    doughnutBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 shrink-0';
+                }
+            } else {
+                if (btnInc) btnInc.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-blue-600 text-white shadow-xs';
+                if (btnExp) btnExp.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+                if (doughnutBadge) {
+                    doughnutBadge.textContent = '수입';
+                    doughnutBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-200 shrink-0';
+                }
+            }
+
             renderCharts();
         }
 
         function getStatsMajorEntries() {
-            const targetType = document.getElementById('stats-type-select').value;
+            const targetType = statsType;
             const txs = getFilteredTransactions().filter(t => t.type === targetType);
             const majorMap = {};
             const countMap = {};
@@ -1786,7 +1818,7 @@
         }
 
         function renderStatsMajorFilterPanel() {
-            const targetType = document.getElementById('stats-type-select').value;
+            const targetType = statsType;
             const typeLabel = targetType === 'income' ? '수입' : '지출';
             const periodLabel = getActivePeriodLabel();
             const entries = getStatsMajorEntries();
@@ -2005,7 +2037,7 @@
         }
 
         function renderMinorBreakdown() {
-            const targetType = document.getElementById('stats-type-select').value;
+            const targetType = statsType;
             const selectedMajor = document.getElementById('drilldown-major-select').value;
             const container = document.getElementById('minor-breakdown-list');
 
